@@ -10,13 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Render keymap drawings
         run: python3 tools/render_keymap.py
 
       - name: Upload keymap drawings
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: keymap-drawings
           path: keymap-drawings/*.svg
+          retention-days: 7
+          compression-level: 9
