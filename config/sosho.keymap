@@ -240,7 +240,7 @@
 &kp LCTRL  &kp LWIN                   &none     &none      &none         &none                                  &kp C_PREV       &kp C_NEXT
             >;
 
-            sensor-bindings = <&inc_dec_kp C_PREV C_NEXT &inc_dec_kp C_VOL_UP C_VOL_DN>;
+            sensor-bindings = <&inc_dec_kp LC(MINUS) LC(PLUS) &inc_dec_kp C_PREV C_NEXT>;
         };
 
         layer_5 {
