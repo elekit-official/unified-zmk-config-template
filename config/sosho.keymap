@@ -8,11 +8,12 @@
 #include <dt-bindings/zmk/outputs.h>
 
 / {
-	behaviors {
+    behaviors {
         ec_ms_l: ec_ms_h {
             compatible = "zmk,behavior-encoder-mouse-scroll";
             #sensor-binding-cells = <2>;
         };
+
         ec_ms_r: ec_ms_v {
             compatible = "zmk,behavior-encoder-mouse-scroll";
             #sensor-binding-cells = <2>;
@@ -21,88 +22,247 @@
 };
 
 //スクロールの調整
+
 &msc {
     time-to-max-speed-ms = <0>;   // 即座に最大速度（加速なし）
     acceleration-exponent = <0>;   // 加速なし
 };
 
-/{
+/ {
     combos {
         compatible = "zmk,combos";
-		//左クリックのコンボ 19はJのキー 20はKのキーに相当します。
-	    combo_LCLK {
-            timeout-ms = <50>;
-            key-positions = <19 20>;
-            bindings = <&mkp LCLK>;
+
+        bootloader_R {
+            bindings = <&bootloader>;
+            key-positions = <42 34 35 43>;
+            layers = <4>;
         };
 
-		//右クリックのコンボ 20 K 21 L
-        combo_RCLK {
-            timeout-ms = <50>;
-            key-positions = <20 21>;
-            bindings = <&mkp RCLK>;
+        bootloader_L {
+            bindings = <&bootloader>;
+            key-positions = <36 24 37 25>;
+            layers = <4>;
         };
 
-		//ホイールクリックのコンボ 19 J 21 L
-	    combo_MCLK {
-            timeout-ms = <90>;
-            key-positions = <19 21>;
-            bindings = <&mkp MCLK>;
+        reset_R {
+            bindings = <&sys_reset>;
+            key-positions = <22 23>;
+            layers = <4>;
         };
 
+        reset_L {
+            bindings = <&sys_reset>;
+            key-positions = <12 13>;
+            layers = <4>;
+        };
+
+        macro_mo5 {
+            bindings = <&mo 5>;
+            key-positions = <34 35>;
+            layers = <0>;
+        };
+
+        macro_mo6 {
+            bindings = <&mo 6>;
+            key-positions = <42 43>;
+            layers = <0>;
+        };
     };
 };
 
-/{
-keymap {
-    compatible = "zmk,keymap";
+/ {
+    macros {
+        macro_6dot: macro_dot {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp CAPS &kp DOT &kp DOT &kp DOT &kp DOT &kp DOT &kp DOT>;
+            label = "MACRO_DOT";
+        };
 
-    default_layer {
-        bindings = <
-            &kp TAB    &kp Q   &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I      &kp O    &kp P     &kp BSPC
-            &kp LCTRL  &kp A   &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &kp SQT   &kp ENTER
-            &kp LSHFT  &kp Z   &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &kp SLASH &kp LSHFT
-            &kp ESC    &kp LALT              &mo 2  &kp SPACE  &mo 1  &kp LA(GRAVE)              &mo 3     &kp LGUI
-        >;
-		//&ec_ms_lとrは、上のビヘイビアで作ったもの。
-        sensor-bindings = <&ec_ms_l SCRL_LEFT SCRL_RIGHT &ec_ms_r SCRL_DOWN SCRL_UP>;
-    };
-	
-    layer_1 {
-        bindings = <
-            &kp GRAVE &kp N1  &kp N2  &kp N3  &kp N4  &kp N5       &kp N6    &kp N7   &kp N8   &kp N9    &kp N0 &kp DEL
-            &trans    &trans &trans &trans &trans &trans           &kp PG_UP &kp HOME &kp UP   &kp END   &trans &trans
-            &trans    &trans &trans &trans &trans &trans           &kp PG_DN &kp LEFT &kp DOWN &kp RIGHT &trans &trans
-            &trans    &trans               &trans &trans           &trans    &trans                      &trans &trans
-        >;
+        macro_3zero: macro_3zero {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp N0 &kp N0 &kp N0>;
+            label = "MACRO_3ZERO";
+        };
+
+        macro_dakoku: macro_dakoku {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp CAPS &kp T &kp A &kp K &kp A &kp S &kp A &kp G &kp O &kp N6 &kp N0 &kp TAB &kp N1 &kp N3 &kp N1 &kp TAB &kp N1 &kp N3 &kp N1 &kp ENTER>;
+            label = "MACRO_DAKOKU";
+        };
+
+        macro_meisai: macro_meisai {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp CAPS &kp N5 &kp E &kp A &kp S &kp W &kp N7 &kp E &kp E &kp N7 &kp N7>;
+            label = "MACRO_MEISAI";
+        };
+
+        macro_densan: macro_densan {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp CAPS &kp D &kp E &kp N &kp S &kp A &kp N>;
+            label = "MACRO_DENSAN";
+        };
+
+        macro_sa: macro_3q {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp CAPS &kp D &kp E &kp N &kp S &kp A &kp N &kp DOT &kp QMARK &kp QMARK &kp QMARK &kp L &kp S &kp COMMA>;
+            label = "MACRO_3Q";
+        };
+
+        macro_vpn: macro_vpn {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp CAPS &kp V &kp N4 &kp CARET &kp E &kp O &kp N8 &kp C &kp T>;
+            label = "MACRO_VPN";
+        };
+
+        macro_domain: macro_domain {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp CAPS &kp LBKT &kp T &kp A &kp K &kp A &kp S &kp A &kp G &kp O &kp MINUS &kp J &kp P &kp DOT &kp C &kp O &kp M>;
+            label = "MACRO_DOMAIN";
+        };
+
+        macro_takasago: macro_takasago {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp CAPS &kp T &kp A &kp K &kp A &kp S &kp A &kp G &kp O>;
+            label = "MACRO_TAKASAGO";
+        };
+
+        macro_tyobi: macro_tyobi {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp CAPS &kp T &kp Y &kp O &kp B &kp I &kp C &kp H &kp O &kp B &kp I>;
+            label = "MACRO_TYOBI";
+        };
+
+        macro_suimu: macro_suimu {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp CAPS &kp S &kp U &kp I &kp M &kp U &kp N1 &kp N1 &kp N1 &kp N1 &kp N6>;
+            label = "MACRO_SUIMU";
+        };
+
+        macro_nodoca: macro_nodoca {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp CAPS &kp N &kp O &kp D &kp O &kp C &kp A &kp N0 &kp N5 &kp N1 &kp N0>;
+            label = "MACRO_NODOCA";
+        };
+
+        macro_protect: macro_protect {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp CAPS &kp P &kp LS(R) &kp LS(O) &kp LS(T) &kp LS(E) &kp LS(C) &kp LS(T)>;
+            label = "MACRO_PROTECT";
+        };
+
+        macro_docomo: macro_docomo {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp CAPS &kp C &kp H &kp O &kp B &kp I &kp DOT &kp H &kp N1 &kp N &kp O &kp V &kp DOT &kp N1 &kp N6 &kp MINUS &kp R &kp E &kp D &kp P &kp O &kp I &kp N &kp T &kp S &kp LBKT &kp D &kp O &kp C &kp O &kp M &kp O &kp DOT &kp N &kp E &kp DOT &kp J &kp P>;
+            label = "MACRO_DOCOMO";
+        };
+
+        macro_gmail: macro_gmail {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp CAPS &kp C &kp H &kp O &kp B &kp I &kp DOT &kp H &kp N1 &kp N &kp O &kp V &kp DOT &kp N1 &kp N6 &kp LBKT &kp G &kp M &kp A &kp I &kp L &kp DOT &kp C &kp O &kp M>;
+            label = "MACRO_GMAIL";
+        };
+
+        macro_kigou: macro_kigou {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp CAPS &kp EXCL &kp DQT &kp POUND &kp DLLR &kp PRCNT &kp AMPS &kp SQT &kp LPAR &kp RPAR &kp MINUS &kp EQUAL &kp CARET &kp TILDE &kp BSLH &kp PIPE &kp AT &kp GRAVE &kp LBKT &kp LBRC &kp SEMI &kp PLUS &kp COLON &kp STAR &kp RBKT &kp RBRC &kp COMMA &kp LT &kp DOT &kp GT &kp FSLH &kp QMARK &kp BSLH &kp UNDER>;
+            label = "MACRO_KIGOU";
+        };
     };
 
-    layer_2 {
-        bindings = <
-            &trans &kp F1  &kp F2  &kp F3  &kp F4  &kp F5     &trans  &trans    &kp MINUS &kp EQUAL &trans     &trans
-            &trans &kp F6  &kp F7  &kp F8  &kp F9  &kp F10    &trans  &kp LBKT  &kp RBKT  &kp NUBS  &trans     &trans
-            &trans &kp F11 &kp F12 &kp F13 &kp F14 &kp F15    &trans  &kp SEMI  &kp SQT   &trans    &kp QMARK  &kp BSLH
-            &trans &trans                  &trans  &trans     &trans  &trans                        &trans     &trans
-        >;
-		//レイヤー2のときだけ、左手のエンコーダを回すとボリュームの上下ができるようになっています。
-		sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &ec_ms_r SCRL_DOWN SCRL_UP>;
+    keymap {
+        compatible = "zmk,keymap";
 
-    };
+        default_layer {
+            bindings = <
+&mt LALT ESC  &kp Q     &kp J  &kp D  &kp L        &kp P         &kp G        &kp U        &kp I  &kp O      &mt LC(LS(LALT)) BSPC  &mt LC(LS(LALT)) DEL
+&lt 2 TAB     &kp Y     &kp S  &kp T  &kp R        &kp H         &kp K        &kp N        &kp E  &kp A      &lt 1 F7               &lt 1 F10
+&kp LSHFT     &kp W     &kp Z  &kp X  &kp C        &kp V         &kp B        &kp M        &kp F  &kp MINUS  &kp UP_ARROW           &kp DOWN_ARROW
+&kp LCTRL     &kp LWIN                &lt 3 COMMA  &lt 3 PERIOD  &lt 3 SPACE  &lt 3 ENTER                    &kp LEFT_ARROW         &kp RIGHT_ARROW
+            >;
 
-    layer_3 {
-        bindings = <
-            &trans &trans &trans &trans &trans &trans      &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3   &bt BT_SEL 4
-            &trans &trans &trans &trans &trans &trans      &trans  &trans        &trans        &trans        &trans         &trans
-            &trans &trans &trans &trans &trans &trans      &trans  &trans        &trans        &trans        &bt BT_CLR_ALL &bt BT_CLR
-            &trans &trans               &trans &trans      &trans  &out OUT_BLE                                    &trans         &trans
-        >;
-    };
-    scroll {
-        status = "reserved";
-    };
+            sensor-bindings = <&ec_ms_l SCRL_LEFT SCRL_RIGHT &ec_ms_r SCRL_UP SCRL_DOWN>;
+        };
 
-    extra2 {
-        status = "reserved";
+        layer_1 {
+            bindings = <
+&kp LALT   &kp LEFT_BRACE      &kp LS(NUMBER_3)  &kp LS(NUMBER_4)  &kp LS(NUMBER_6)  &kp LS(N5)               &macro_6dot          &kp RIGHT_BRACE      &kp BACKSLASH      &kp LS(N7)               &mt LC(LS(LALT)) BSPC  &mt LC(LS(LALT)) DEL
+&to 0      &kp LS(NUMBER_1)    &kp LS(SLASH)     &kp LS(EQUAL)     &kp EQUAL         &kp LS(INTERNATIONAL_3)  &none                &kp LS(N8)           &kp LS(N9)         &kp LS(NUMBER_2)         &kp F7                 &kp F10
+&kp LSHFT  &kp LS(LEFT_BRACE)  &kp LS(SEMI)      &kp LS(APOS)      &kp MINUS         &kp SLASH                &kp INTERNATIONAL_1  &kp LS(RIGHT_BRACE)  &kp LS(BACKSLASH)  &kp LS(INTERNATIONAL_1)  &kp LS(SEMI)           &kp MINUS
+&kp LCTRL  &kp LWIN                                                &kp SEMI          &kp APOS                 &kp SPACE            &kp ENTER                                                        &kp LS(APOS)           &kp SLASH
+            >;
+
+            sensor-bindings = <&ec_ms_l SCRL_LEFT SCRL_RIGHT &ec_ms_r SCRL_UP SCRL_DOWN>;
+        };
+
+        layer_2 {
+            bindings = <
+&kp LALT   &none      &kp N7  &kp N8  &kp N9     &none       &kp KP_NUM               &kp KP_N7  &kp KP_N8  &kp KP_N9  &mt LC(LS(LALT)) BSPC  &mt LC(LS(LALT)) DEL
+&to 0      &kp LC(A)  &kp N4  &kp N5  &kp N6     &none       &kp LS(INTERNATIONAL_1)  &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp F7                 &kp F10
+&kp LSHFT  &kp N0     &kp N1  &kp N2  &kp N3     &none       &kp KP_N0                &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp LS(SEMI)           &kp MINUS
+&kp LCTRL  &kp LWIN                   &kp COMMA  &kp PERIOD  &kp SPACE                &kp ENTER                        &kp LS(APOS)           &kp SLASH
+            >;
+
+            sensor-bindings = <&ec_ms_l SCRL_LEFT SCRL_RIGHT &ec_ms_r SCRL_UP SCRL_DOWN>;
+        };
+
+        layer_3 {
+            bindings = <
+&kp LALT   &kp F1    &kp F2   &kp F3    &kp F4    &kp F5    &kp KP_NUM               &kp SLCK                &kp PSCRN                &kp LA(PSCRN)  &none      &kp C_AL_CALC
+&to 0      &kp F6    &kp F7   &kp F8    &kp F9    &kp F10   &kp LS(LA(ESC))          &kp LA(ESC)             &kp LG(E)                &kp LG(P)      &kp INT2   &kp CAPS
+&kp LSHFT  &kp F11   &kp F12  &mkp MB1  &mkp MB3  &mkp MB2  &kp LC(INTERNATIONAL_1)  &kp LC(LG(LEFT_ARROW))  &kp LC(LG(RIGHT_ARROW))  &kp LG(L)      &kp PG_UP  &kp PG_DN
+&kp LCTRL  &kp LWIN                     &mo 4     &mo 4     &mo 4                    &mo 4                                                           &kp HOME   &kp END
+            >;
+
+            sensor-bindings = <&inc_dec_kp C_BRI_UP C_BRI_DN &inc_dec_kp C_VOL_UP C_VOL_DN>;
+        };
+
+        layer_4 {
+            bindings = <
+&kp LALT   &none     &none  &none     &none     &none      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &none      &bt BT_CLR       &bt BT_CLR_ALL
+&to 0      &none     &none  &mkp MB4  &mkp MB5  &kp K_APP  &none         &mkp MB4      &mkp MB5      &kp K_APP  &kp PAUSE_BREAK  &kp INS
+&kp LSHFT  &none     &none  &mkp MB1  &mkp MB3  &mkp MB2   &none         &mkp MB1      &mkp MB3      &mkp MB2   &kp C_PP         &kp C_STOP
+&kp LCTRL  &kp LWIN                   &none     &none      &none         &none                                  &kp C_PREV       &kp C_NEXT
+            >;
+
+            sensor-bindings = <&inc_dec_kp C_PREV C_NEXT &inc_dec_kp C_VOL_UP C_VOL_DN>;
+        };
+
+        layer_5 {
+            bindings = <
+&none  &macro_domain  &none      &macro_densan    &none  &none       &none  &none  &none          &none          &none  &none
+&none  &none          &macro_sa  &macro_takasago  &none  &none       &none  &none  &macro_meisai  &macro_dakoku  &none  &none
+&none  &none          &none      &none            &none  &macro_vpn  &none  &none  &none          &none          &none  &none
+&none  &none                                      &none  &none       &none  &none                                &none  &none
+            >;
+        };
+
+        layer_6 {
+            bindings = <
+&none  &none  &none         &macro_docomo  &none  &macro_protect  &macro_gmail  &none          &none  &none  &none  &none
+&none  &none  &macro_suimu  &macro_tyobi   &none  &none           &none         &macro_nodoca  &none  &none  &none  &none
+&none  &none  &none         &none          &none  &none           &none         &none          &none  &none  &none  &none
+&none  &none                               &none  &none           &macro_kigou  &none                        &none  &none
+            >;
+        };
+
+        scroll { status = "reserved"; };
+
+        extra2 { status = "reserved"; };
     };
-};
 };
